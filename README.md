@@ -9,7 +9,7 @@ Unzip the folder and open `index.html` in any browser. Every page, menu and foot
 - **Moon / sun** button switches light and dark theme. This choice also carries across pages.
 - Phone numbers are live `tel:` links.
 
-## Pages (22 + 2 sample articles)
+## Pages (23 + 2 articles)
 
 | # | Page | Route (Hindi) | English route in Next.js |
 |---|---|---|---|
@@ -26,7 +26,9 @@ Unzip the folder and open `index.html` in any browser. Every page, menu and foot
 | 8 | पति-पत्नी के लिए | `/saath-milkar-faisla` | |
 | 9 | सवाल-जवाब | `/sawal-jawab` | |
 | 10 | नए लेख (blog) | `/blog` | |
-| 10.x | Sample articles | `/blog/iucd-copper-t-lagwane-ka-sahi-samay`, `/blog/72-ghante-beet-gaye-to` | |
+| 10.1 | Article 1: IUCD/Copper-T insertion and the first 3 months (IDF-reviewed, live) | `/blog/copper-t-lagwane-ka-sahi-samay` | |
+| 10.2 | Article 2: Right way to avoid pregnancy (IDF-reviewed, live) | `/blog/pregnancy-se-bachne-ka-sahi-tarika` | |
+| | Other articles | listed on `/blog` as "coming soon" until IDF clears them | |
 | 11 | सखी हेल्पलाइन | `/sakhi-helpline` | |
 | 12 | गोपनीयता नीति | `/privacy-policy` | |
 
@@ -49,4 +51,4 @@ data/site-content.json           final page content (Hindi + English, SEO title 
 - **Game and comparison tool:** both run fully client-side from their data files. The "better than X% of players" line on the game result is a placeholder until the analytics backend supplies real numbers. The comparison tool's PDF uses the browser's print-to-PDF, styled for print.
 - **Dark theme:** follows the visitor's choice and is stored in `localStorage`.
 - **Videos:** link to the Vikalp YouTube channel. Swap in individual video URLs when available.
-- **Placeholder:** the privacy policy contact email is to be confirmed by IDF.
+- **Placeholders:** text in [brackets] (privacy policy details, article review dates) is highlighted in yellow and waits for IDF input.

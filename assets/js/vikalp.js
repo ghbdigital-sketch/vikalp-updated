@@ -144,7 +144,8 @@ function countUp(el, to, ms = 900) { if (RM) { el.textContent = to; return } con
     $$('.mqb button', box).forEach(x => { x.disabled = true; x.classList.toggle('chosen', x === b) });
     box.classList.add(ok ? 'right' : 'wrong');
     const r = $('.mqr', box);
-    r.innerHTML = ok ? '<i>✓</i>' + T('सही जवाब! यह सुनी-सुनाई बात है।', 'Correct answer! This is a myth.') : '<i>✗</i>' + T('नहीं, यह सुनी-सुनाई बात है।', 'No, this is a myth.');
+    const TB = (h, e) => `<span class="hi" lang="hi">${h}</span><span class="en" lang="en">${e}</span>`;
+    r.innerHTML = ok ? '<i>✓</i>' + TB('सही जवाब! यह सुनी-सुनाई बात है।', 'Correct answer! This is a myth.') : '<i>✗</i>' + TB('नहीं, यह सुनी-सुनाई बात है।', 'No, this is a myth.');
     $('.mqa', box).hidden = false; if (ok && window.FX) { const rc = b.getBoundingClientRect(); FX.burst(rc.left + rc.width / 2, rc.top, { n: 50, up: true, spread: Math.PI * .8, v: 9 }) }
     window.dispatchEvent(new Event('vk-decorate'));
   });
@@ -173,7 +174,7 @@ function countUp(el, to, ms = 900) { if (RM) { el.textContent = to; return } con
   });
   document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details')) faqUI() }, true);
   function search() {
-    const inp = $('#FQS'); if (!inp) return;
+    const inp = $('#FQS'); if (!inp) { faqUI(); addEventListener('langchange', faqUI); return; }
     inp.addEventListener('input', () => {
       const q = inp.value.trim().toLowerCase();
       if (q) { $$('[data-chips=FG] .chip').forEach((c, i) => c.classList.toggle('on', i === 0)); $$('#FG [data-g]').forEach(g => g.hidden = false) }
@@ -213,9 +214,13 @@ function countUp(el, to, ms = 900) { if (RM) { el.textContent = to; return } con
     $$('.journey').forEach(box => {
       const data = JSON.parse($('.jdata', box).textContent); const done = data.filter(d => seen.includes(d.k)).length;
       const draw = () => {
-        $('.jc', box).textContent = T(`आपने इस वेबसाइट के ${data.length} में से ${done} पेज पढ़े हैं`, `You have read ${done} of the ${data.length} pages on this website`);
-        const next = data.filter(d => !seen.includes(d.k)).slice(0, 3);
-        $('.jsug', box).innerHTML = next.length ? next.map(d => `<a class="js1" href="${d.href}"><span class="ic">${d.ic}</span><b>${T(d.hi, d.en)}</b><span aria-hidden="true">→</span></a>`).join('') : `<p class="jdone">${T('शाबाश! आपने इस वेबसाइट के सभी पेज पढ़ लिए हैं।', 'Well done! You have read every page on this website.')}</p>`;
+        const all = done >= data.length;
+        $('.jc', box).textContent = all ? T(`शाबाश! आपने इस वेबसाइट के सभी ${data.length} पेज पढ़ लिए हैं।`, `Well done! You have read all ${data.length} pages on this website.`)
+                                        : T(`आपने इस वेबसाइट के ${data.length} में से ${done} पेज पढ़े हैं`, `You have read ${done} of the ${data.length} pages on this website`);
+        let next = data.filter(d => !seen.includes(d.k) && d.k !== pg).slice(0, 3);
+        if (!next.length) next = data.filter(d => ['6', '5', '9'].includes(d.k) && d.k !== pg);
+        $('.jn', box).innerHTML = all ? T('दोबारा देखें:', 'Revisit:') : T('आगे यह पढ़ें:', 'Read next:');
+        $('.jsug', box).innerHTML = next.map(d => `<a class="js1" href="${d.href}"><span class="ic">${d.ic}</span><b>${T(d.hi, d.en)}</b><span aria-hidden="true">→</span></a>`).join('');
         window.dispatchEvent(new Event('vk-decorate'));
       };
       draw(); addEventListener('langchange', draw);
